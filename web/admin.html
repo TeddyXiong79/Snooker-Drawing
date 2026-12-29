@@ -188,12 +188,18 @@
         <span class="badge" id="admin-contest-count">已抽 0 / 0</span>
       </div>
       <div class="bracket-halves">
-        <section aria-label="上半区">
-          <header class="half-heading"><div><h3>上半区</h3><p id="upper-summary">1—32 号</p></div><span class="badge" id="upper-range-badge">1—32</span></header>
+        <section id="upper-bracket" class="half-upper-block" aria-label="上半区">
+          <header class="half-heading">
+            <h3>上半区</h3>
+            <p class="half-line"><span class="badge" id="upper-range-badge">签位1～32</span><span id="upper-summary">1—32 号</span></p>
+          </header>
           <div class="match-list" id="upper-matches"></div>
         </section>
-        <section aria-label="下半区">
-          <header class="half-heading"><div><h3>下半区</h3><p id="lower-summary">33—64 号</p></div><span class="badge" id="lower-range-badge">33—64</span></header>
+        <section id="lower-bracket" class="half-lower-block" aria-label="下半区">
+          <header class="half-heading">
+            <h3>下半区</h3>
+            <p class="half-line"><span class="badge" id="lower-range-badge">签位33～64</span><span id="lower-summary">33—64 号</span></p>
+          </header>
           <div class="match-list" id="lower-matches"></div>
         </section>
       </div>

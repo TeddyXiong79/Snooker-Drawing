@@ -290,10 +290,10 @@ function render() {
 
   const halfSize = s.plan.slots / 2;
   renderBoard(s.board, ui.filter, { upper: $('upper-matches'), lower: $('lower-matches') }, me ? me.slot : null, s.plan);
-  $('upper-summary').textContent = `${halfText(s.plan, 'upper')} · 1—${halfSize} 号`;
-  $('lower-summary').textContent = `${halfText(s.plan, 'lower')} · ${halfSize + 1}—${s.plan.slots} 号`;
-  $('upper-range-badge').textContent = `1—${halfSize}`;
-  $('lower-range-badge').textContent = `${halfSize + 1}—${s.plan.slots}`;
+  $('upper-summary').textContent = halfText(s.plan, 'upper');
+  $('lower-summary').textContent = halfText(s.plan, 'lower');
+  $('upper-range-badge').textContent = `签位1～${halfSize}`;
+  $('lower-range-badge').textContent = `签位${halfSize + 1}～${s.plan.slots}`;
   $('half-link-upper').textContent = `上半区 1—${halfSize} ↓`;
   $('half-link-lower').textContent = `下半区 ${halfSize + 1}—${s.plan.slots} ↓`;
   $('filter-all').setAttribute('aria-pressed', String(ui.filter === 'all'));

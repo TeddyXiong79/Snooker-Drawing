@@ -343,10 +343,10 @@ function renderBoardPanel() {
   $('admin-contest-count').textContent = `已抽 ${state.counts.drawn} / ${state.counts.total} 人`;
   const halfSize = state.plan.slots / 2;
   renderBoard(state.board, ui.filter, { upper: $('upper-matches'), lower: $('lower-matches') }, null, state.plan);
-  $('upper-summary').textContent = `${halfText(state.plan, 'upper')} · 1—${halfSize} 号`;
-  $('lower-summary').textContent = `${halfText(state.plan, 'lower')} · ${halfSize + 1}—${state.plan.slots} 号`;
-  $('upper-range-badge').textContent = `1—${halfSize}`;
-  $('lower-range-badge').textContent = `${halfSize + 1}—${state.plan.slots}`;
+  $('upper-summary').textContent = halfText(state.plan, 'upper');
+  $('lower-summary').textContent = halfText(state.plan, 'lower');
+  $('upper-range-badge').textContent = `签位1～${halfSize}`;
+  $('lower-range-badge').textContent = `签位${halfSize + 1}～${state.plan.slots}`;
   $('filter-all').setAttribute('aria-pressed', String(ui.filter === 'all'));
   $('filter-games').setAttribute('aria-pressed', String(ui.filter === 'games'));
   $('filter-games').textContent = `只看${firstRoundName(state.plan)}`;

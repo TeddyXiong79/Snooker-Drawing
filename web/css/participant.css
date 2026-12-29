@@ -291,17 +291,33 @@
 .filter button { border: 0; background: transparent; color: var(--muted); border-radius: 8px; padding: 6px 12px; font-size: 13px; min-height: 40px; }
 .filter button[aria-pressed="true"] { background: linear-gradient(180deg, #255047, var(--deep)); color: #fff; box-shadow: 0 2px 0 #0e241f, inset 0 1px 0 rgba(255, 255, 255, .12); }
 
-.bracket-halves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
-.half-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; border-bottom: 2px solid var(--deep); padding: 8px 0 10px; margin-bottom: 12px; }
-.half-heading h3 { color: var(--deep); }
-.half-heading p { color: var(--muted); font-size: 12px; margin-top: 2px; }
-.match-list { display: grid; gap: 10px; }
-/* 需要比赛的附加赛卡片用淡蓝色填充；轮空卡片保持灰白，两者一眼可分。
+/* 对阵图：上下半区堆叠，各占满整行 */
+.bracket-halves { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; align-items: start; }
+.half-heading { border-bottom: 2px solid var(--deep); padding: 8px 0 10px; margin-bottom: 12px; }
+.half-heading h3 { margin: 0 0 2px; font-size: 22px; font-weight: 800; text-align: center; }
+.half-line { position: relative; color: var(--muted); font-size: 12px; margin: 0; text-align: center; }
+.half-heading .badge { position: absolute; left: 0; top: 50%; transform: translateY(-50%); }
+/* 上半区淡绿底纹、深绿标题；下半区淡蓝底纹、深蓝标题 */
+.half-upper-block { background: #eef4ea; border: 1px solid #d9e4d3; border-radius: 16px; padding: 16px; }
+.half-upper-block .half-heading { border-bottom-color: var(--green); }
+.half-upper-block h3 { color: #1d5c38; }
+.half-upper-block .badge { background: #dcebd4; }
+.half-lower-block { background: #dfe9f6; border: 1px solid #c9d8ea; border-radius: 16px; padding: 16px; }
+.half-lower-block .half-heading { border-bottom-color: #3a6ea5; }
+.half-lower-block h3 { color: #1d4f91; }
+.half-lower-block .badge { background: #d8e2f0; }
+/* 每行排两场首轮比赛；两场之间的玫瑰红 VS 表示两场胜者将再次对决 */
+.match-list { display: grid; gap: 12px; }
+/* “只看附加赛”：卡片等宽两列对齐 */
+.match-list-flat { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.match-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: center; }
+.row-vs { font-size: 18px; font-weight: 800; font-style: italic; color: #b03060; text-align: center; }
+/* 需要比赛的附加赛卡片用淡黄色填充、“附加赛”标签用深黄色；轮空卡片保持灰白，一眼可分。
    想调整深浅时只改这三个变量即可。 */
 .match-card {
-  --match-fill: #e8f0f8;
+  --match-fill: #fdf6d8;
   --match-line: #7a9cba;
-  --match-solid: #3a6ea5;
+  --match-solid: #b8860b;
   background: var(--match-fill);
   border: 1.5px solid var(--match-line);
   border-radius: 12px;
@@ -312,7 +328,13 @@
 .match-tag { background: var(--match-solid); color: #fff; border-radius: 5px; padding: 1px 7px; font-weight: 700; font-size: 11px; }
 .match-card.bye .match-tag { background: var(--empty); color: #59675d; }
 .match-card:not(.bye) .slot-box { background: var(--panel); border-color: #c2d3e2; }
-.match-card:not(.bye) .vs { color: var(--match-solid); }
+/* 卡片内两个签位之间的小 VS 保持蓝色，与演示一致 */
+.match-card:not(.bye) .vs { color: #3a6ea5; }
+/* 16—32 人的“正赛”卡片：淡蓝底，比签位框的淡蓝更淡；“附加赛”的黄色卡片不变 */
+.bracket-32 .match-card:not(.bye) {
+  --match-fill: #f2f7fd;
+  --match-solid: #2456a0;
+}
 .duel { display: grid; grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1fr); align-items: stretch; gap: 6px; }
 .slot-box {
   min-width: 0;
@@ -326,11 +348,18 @@
   min-height: 52px;
 }
 .slot-box .slot-num { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.slot-box .slot-name { font-size: 14px; font-weight: 700; color: var(--deep); word-break: break-all; line-height: 1.3; }
+/* “待抽签”固定在框内左侧；已抽到签位的参赛者名字居中并放大一号显示。 */
+.slot-box .slot-name { text-align: left; font-size: 14px; font-weight: 700; color: var(--deep); word-break: break-all; line-height: 1.3; }
+.slot-box .slot-name.assigned { text-align: center; font-size: 16px; }
 .slot-box.mine { border-color: var(--accent); background: #fbf4e4; }
 .slot-box.vacant { border-style: dashed; border-color: #b8c2b8; background: var(--empty); }
 .slot-box.vacant .slot-name { color: #7b867d; font-weight: 400; }
 .vs { display: grid; place-items: center; font-size: 11px; font-weight: 800; font-style: italic; color: var(--green); }
+/* “全部对阵”视图的下半区：轮空场次的卡片与名字框用淡蓝底；所有名字用深蓝。
+   只作用于下半区；自己的高亮框保持金色。 */
+#lower-bracket .match-card.bye { background: #e9f1fb; border-color: #b0c4dd; }
+#lower-bracket .match-row .match-card.bye .slot-box:not(.vacant) { background: #f4f8fd; border-color: #c9d9ea; }
+#lower-bracket .match-row .slot-box:not(.vacant) .slot-name { color: #123c6d; }
 .note { margin-top: 14px; }
 
 .rules { margin-top: 30px; padding: 18px 22px; }
@@ -339,8 +368,10 @@
 .rules li + li { margin-top: 6px; }
 .footer { padding: 30px 0 10px; text-align: center; color: var(--muted); font-size: 12px; }
 
-@media (max-width: 820px) {
-  .bracket-halves { grid-template-columns: 1fr; gap: 28px; }
+@media (max-width: 700px) {
+  .match-row { grid-template-columns: minmax(0, 1fr); }
+  .row-vs { display: none; }
+  .half-upper-block, .half-lower-block { padding: 12px; }
 }
 @media (max-width: 639px) {
   .hero { gap: 12px; padding-bottom: 14px; }
@@ -356,6 +387,7 @@
   .bracket-toolbar { gap: 8px; }
   .filter { width: 100%; }
   .filter button { flex: 1; }
+  .match-list, .match-list-flat { grid-template-columns: minmax(0, 1fr); }
   .result-card { padding: 20px 10px; }
   .result-main { gap: 18px; min-height: 90px; padding-bottom: 4px; }
   .ball-wrap { width: 72px; height: 72px; }
