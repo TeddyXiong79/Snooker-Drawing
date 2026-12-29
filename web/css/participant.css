@@ -19,7 +19,11 @@
   background: var(--soft);
 }
 /* height 必须显式设为 auto：否则标签上的原始高度会生效，把图片压成窄高比并裁掉左右两侧。 */
-.season-banner img { width: 100%; height: auto; aspect-ratio: 1000 / 350; object-fit: cover; }
+.season-banner img { width: 100%; height: auto; aspect-ratio: 1000 / 350; object-fit: cover; cursor: zoom-in; }
+/* 海报放大预览 */
+.poster-preview { cursor: zoom-out; }
+.preview-box { display: grid; gap: 12px; justify-items: center; width: min(96vw, 1000px); }
+.preview-box img { width: 100%; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(0, 0, 0, .35); }
 .season-caption {
   display: flex;
   justify-content: space-between;

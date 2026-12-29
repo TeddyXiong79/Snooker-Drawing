@@ -402,6 +402,19 @@ $('identity-query').addEventListener('input', () => {
 $('filter-all').addEventListener('click', () => { ui.filter = 'all'; render(); });
 $('filter-games').addEventListener('click', () => { ui.filter = 'games'; render(); });
 
+// 海报放大预览：点击顶部海报打开，点遮罩任意位置或按 Esc 关闭。
+$('month-poster').addEventListener('click', () => {
+  const img = $('month-poster');
+  if (!img.src) return;
+  $('poster-preview-img').src = img.src;
+  $('poster-preview-img').alt = img.alt;
+  $('poster-preview').hidden = false;
+});
+$('poster-preview').addEventListener('click', () => { $('poster-preview').hidden = true; });
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !$('poster-preview').hidden) $('poster-preview').hidden = true;
+});
+
 document.addEventListener('visibilitychange', () => {
   // 转到后台时停止数字跳动；返回页面后重新读取状态，尚未抽签则继续跳动，
   // 已经抽到签位则直接显示结果，不再补播动画。

@@ -396,6 +396,8 @@ function renderPosters() {
     img.src = `/api/poster/${entry.month}?t=${state.posters.updatedAt}`;
     img.alt = `${monthName(entry.month)}海报`;
     img.loading = 'lazy';
+    img.title = '点击放大预览';
+    img.addEventListener('click', () => openPosterPreview(img.src, img.alt));
     card.append(img);
     const meta = el('div', 'poster-meta');
     const label = el('div');
@@ -413,6 +415,23 @@ function renderPosters() {
     grid.append(card);
   }
 }
+
+// 海报放大预览：点遮罩或按 Esc 关闭。
+function openPosterPreview(src, alt) {
+  $('poster-preview-img').src = src;
+  $('poster-preview-img').alt = alt;
+  $('poster-preview').hidden = false;
+}
+
+function closePosterPreview() {
+  $('poster-preview').hidden = true;
+  $('poster-preview-img').src = '';
+}
+
+$('poster-preview').addEventListener('click', (event) => {
+  if (event.target === $('poster-preview')) closePosterPreview();
+});
+$('poster-preview-close').addEventListener('click', closePosterPreview);
 
 function render() {
   if (!ui.state) return;
@@ -762,6 +781,7 @@ document.addEventListener('keydown', (event) => {
     if (!$('confirm-modal').hidden) closeConfirm(false);
     if (!$('history-modal').hidden) $('history-modal').hidden = true;
     if (!$('copy-modal').hidden) $('copy-modal').hidden = true;
+    if (!$('poster-preview').hidden) closePosterPreview();
   }
   if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
   const focused = document.activeElement;
