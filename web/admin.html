@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#183d36">
+<meta name="description" content="酒窝Snooker会员月赛抽签管理后台：录入名单、均衡签池、开放抽签、公示与历史。">
+<title>酒窝Snooker月赛抽签 · 管理员</title>
+<link rel="stylesheet" href="/css/base.css?v=__V__">
+<link rel="stylesheet" href="/css/participant.css?v=__V__">
+<link rel="stylesheet" href="/css/admin.css?v=__V__">
+</head>
+<body>
+<div class="shell">
+  <header class="topline">
+    <span class="edition"><i class="dot" aria-hidden="true"></i>会员月赛 · 管理后台</span>
+    <span id="login-state">未登录</span>
+  </header>
+
+  <section id="login-view" class="login-wrap">
+    <form id="login-form" class="panel login-card" novalidate>
+      <img class="login-logo" src="/assets/logo.png?v=__V__" width="90" height="66" alt="酒窝Snooker Logo">
+      <div>
+        <div class="eyebrow">管理员入口</div>
+        <h1>管理后台</h1>
+        <p class="subtitle">先定签池，再抽签。每一个签位，清楚、公平、不重复。</p>
+      </div>
+      <label class="field" for="login-password">
+        <span>管理员口令</span>
+        <input id="login-password" name="password" type="password" autocomplete="current-password" maxlength="128" placeholder="输入管理员口令">
+      </label>
+      <button class="btn primary full" id="login-button" type="submit">登录</button>
+      <p class="message" id="login-message" role="status" hidden></p>
+      <p class="helper">首次使用默认口令 147abc，登录后请及时修改。登录成功后 12 天内免密；修改口令后需要重新登录。</p>
+    </form>
+  </section>
+
+  <section id="app-view" hidden>
+    <section class="hero admin-hero">
+      <div class="hero-copy">
+        <div class="eyebrow">Jiuwo Snooker draw planner</div>
+        <h1 id="admin-page-title">成都Snooker赛事</h1>
+        <p class="subtitle">录入名单 → 锁定签池 → 统一 10 分钟抽签 → 公示与导出。抽签后名单不可修改。</p>
+      </div>
+      <div class="admin-actions">
+        <span class="badge" id="admin-phase-badge">准备中</span>
+        <a class="btn small outline" id="participant-entry" href="/" target="_blank" rel="noopener">参赛者页面 ↗</a>
+        <button class="btn small" id="logout" type="button">退出登录</button>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="管理视图">
+      <button id="tab-admin" role="tab" aria-selected="true" aria-controls="admin-panel" type="button">管理</button>
+      <button id="tab-board" role="tab" aria-selected="false" aria-controls="board-panel" type="button" tabindex="-1">对阵公示</button>
+      <button id="tab-history" role="tab" aria-selected="false" aria-controls="history-panel" type="button" tabindex="-1">历史赛事</button>
+      <button id="tab-posters" role="tab" aria-selected="false" aria-controls="posters-panel" type="button" tabindex="-1">海报与口令</button>
+    </nav>
+
+    <section id="admin-panel" role="tabpanel" aria-labelledby="tab-admin">
+      <div class="workspace">
+        <div class="column">
+          <section class="panel">
+            <div class="section-head">
+              <div><h2>参赛名单</h2><p class="subtitle">姓名和手机号都必填；姓名可以重名，手机号必须唯一。</p></div>
+              <span class="badge" id="roster-badge">0 / 64人</span>
+            </div>
+
+            <div class="season-settings">
+              <label class="field"><span>赛事名称</span><input id="event-title" class="title-input" maxlength="60" autocomplete="off" value="成都Snooker赛事"></label>
+              <label class="field"><span>比赛月份</span><select id="event-month" aria-label="比赛月份">
+                <option value="0">空</option><option value="1">01月</option><option value="2">02月</option><option value="3">03月</option><option value="4">04月</option>
+                <option value="5">05月</option><option value="6">06月</option><option value="7">07月</option><option value="8">08月</option>
+                <option value="9">09月</option><option value="10">10月</option><option value="11">11月</option><option value="12">12月</option>
+              </select></label>
+            </div>
+            <p class="helper">选择月份即切换海报；赛事名称里输入「3月」等月份也会自动识别。开始抽签后锁定。</p>
+            <div class="divider"></div>
+
+            <form id="entry-form" novalidate>
+              <div class="fields">
+                <label class="field"><span>参赛者姓名<i class="req" aria-hidden="true">*</i></span><input id="entry-name" maxlength="40" autocomplete="off" placeholder="例如：张三" required aria-required="true"></label>
+                <label class="field"><span>手机号码<i class="req" aria-hidden="true">*</i></span><input id="entry-phone" type="tel" inputmode="tel" maxlength="24" autocomplete="off" placeholder="11 位手机号码" required aria-required="true"></label>
+              </div>
+              <div class="actions">
+                <button id="add-person" class="btn primary" type="submit">添加参赛者</button>
+                <button id="cancel-edit" class="btn outline" type="button" hidden>取消修改</button>
+              </div>
+              <p id="entry-message" class="message" role="status" hidden></p>
+            </form>
+
+            <!-- 批量录入是最常用的录入口径，默认展开；点标题仍可折叠。 -->
+            <details id="bulk-fold" class="fold" open>
+              <summary>批量粘贴名单</summary>
+              <p class="helper">每行一人：姓名 + 空格/逗号/Tab + 手机号。姓名和手机号都必填；发现问题时整批不导入。</p>
+              <textarea id="bulk-input" class="bulk-area" aria-label="批量名单" placeholder="张三 13800000001&#10;李四 13800000002&#10;王五 13800000003"></textarea>
+              <button id="bulk-add" class="btn outline full" type="button">检查并添加</button>
+              <p id="bulk-message" class="message" role="status" hidden></p>
+            </details>
+
+            <div class="roster-tools">
+              <strong id="roster-count">已录入 0 人</strong>
+              <button id="demo-load" class="btn ghost small" type="button">载入 42 人演示名单</button>
+            </div>
+            <div id="bulk-delete-tools" class="bulk-delete-tools">
+              <label class="check-label"><input id="select-all-roster" type="checkbox"><span>全选本页</span></label>
+              <span id="selection-count" class="selection-count" role="status">已选 0 人</span>
+              <button id="delete-selected" class="btn danger small" type="button" disabled>删除所选</button>
+            </div>
+            <p id="roster-lock-note" class="helper" hidden>抽签已开始，名单锁定；停止期间也不能删除或修改。</p>
+            <div id="roster-list" class="roster-list"></div>
+            <nav id="roster-pagination" class="roster-pagination" aria-label="参赛名单翻页" hidden>
+              <button id="roster-prev" class="btn outline small" type="button">上一页</button>
+              <span id="roster-page-info" role="status" aria-live="polite"></span>
+              <button id="roster-next" class="btn outline small" type="button">下一页</button>
+            </nav>
+            <div class="event-tools">
+              <button id="event-new" class="btn small outline" type="button">新建一期</button>
+              <span class="helper">当前名单与结果会归档到历史赛事，最多保留 12 期。</span>
+            </div>
+          </section>
+        </div>
+
+        <div class="column">
+          <section class="panel">
+            <div class="section-head">
+              <div><h2>均衡签池</h2><p class="subtitle" id="plan-caption">尚未录入名单</p></div>
+              <span class="badge" id="phase-badge">准备中</span>
+            </div>
+            <div class="stat-grid">
+              <div class="stat"><small>参赛者人数</small><b id="stat-n">0</b></div>
+              <div class="stat"><small id="stat-games-label">首轮比赛</small><b id="stat-games">—</b></div>
+              <div class="stat"><small id="stat-bye-label">首轮轮空</small><b id="stat-bye">—</b></div>
+              <div class="stat"><small>全赛程场次</small><b id="stat-total">—</b></div>
+            </div>
+            <p class="helper" id="plan-note">参赛人数在33～64时首轮为附加赛，均衡分布在上下半区；<br>参赛人数在16～32时直接进入正赛。</p>
+            <div class="balance-grid">
+              <div class="balance-card"><strong id="upper-range">上半区 · 1—32</strong><p id="upper-info">—</p></div>
+              <div class="balance-card"><strong id="lower-range">下半区 · 33—64</strong><p id="lower-info">—</p></div>
+            </div>
+            <div class="summary-label" id="empty-heading" hidden>取出空签位</div>
+            <div id="empty-chips" class="chips" hidden></div>
+            <!-- 有效签池始终展开显示，不折叠。 -->
+            <div class="fold" id="kept-panel" hidden>
+              <div class="summary-label" id="kept-summary">有效签池</div>
+              <p id="kept-list" class="kept-line"></p>
+            </div>
+            <button id="start-draw" class="btn primary full" type="button" disabled>录入 16—64 人后开始</button>
+            <p id="start-hint" class="helper">开始后锁定名单和签池，统一倒计时 10 分钟。</p>
+            <button id="preview-board" class="btn outline full" type="button">预览对阵</button>
+          </section>
+
+          <section class="panel">
+            <div class="section-head">
+              <div><h2>抽签进度</h2></div>
+              <span id="progress-count" class="badge">0 / 0</span>
+            </div>
+            <div class="status-bar">
+              <div class="status-copy"><strong id="admin-status">等待开始</strong><p id="admin-deadline">由管理员统一开启 10 分钟抽签窗口</p></div>
+              <div class="clock" id="admin-clock" aria-label="剩余时间">10:00</div>
+            </div>
+            <div class="progress"><div id="admin-progress-fill" class="progress-fill"></div></div>
+            <p id="progress-note" class="helper">开始后，参赛者输入姓名或手机尾号抽签。</p>
+            <div id="draw-controls" class="actions" hidden>
+              <button id="pause-draw" class="btn danger" type="button" hidden>停止抽签</button>
+              <button id="resume-draw" class="btn primary" type="button" hidden>重新开始 · 计时 10 分钟</button>
+              <button id="assign-now" class="btn primary" type="button" hidden>立即随机分配签位</button>
+            </div>
+            <p id="pause-hint" class="helper" hidden>停止期间禁止新抽签和自动补签；重新开始时保留已抽结果，重新计时 10 分钟。「立即随机分配签位」会为剩余未抽签的选手随机分配并结束本期抽签。</p>
+            <details class="fold"><summary>本机操作记录</summary><ul id="audit-list" class="audit-list"></ul></details>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section id="board-panel" role="tabpanel" aria-labelledby="tab-board" hidden>
+      <div class="board-title">
+        <div><h2 id="board-event-title">成都Snooker赛事</h2><p class="subtitle" id="board-subtitle">首轮签表</p></div>
+        <div class="board-actions">
+          <button id="copy-results" class="btn outline small" type="button">复制签表</button>
+          <a id="download-results" class="btn primary small" href="/api/admin/export.csv">导出 CSV</a>
+        </div>
+      </div>
+      <div class="bracket-toolbar">
+        <div class="filter" role="group" aria-label="对阵筛选">
+          <button id="filter-all" type="button" aria-pressed="true">全部对阵</button>
+          <button id="filter-games" type="button" aria-pressed="false">只看附加赛</button>
+        </div>
+        <span class="badge" id="admin-contest-count">已抽 0 / 0</span>
+      </div>
+      <div class="bracket-halves">
+        <section aria-label="上半区">
+          <header class="half-heading"><div><h3>上半区</h3><p id="upper-summary">1—32 号</p></div><span class="badge" id="upper-range-badge">1—32</span></header>
+          <div class="match-list" id="upper-matches"></div>
+        </section>
+        <section aria-label="下半区">
+          <header class="half-heading"><div><h3>下半区</h3><p id="lower-summary">33—64 号</p></div><span class="badge" id="lower-range-badge">33—64</span></header>
+          <div class="match-list" id="lower-matches"></div>
+        </section>
+      </div>
+      <p class="helper">编号是首轮签表位置，包含轮空；筛选比赛场次后可能跳号。导出不含手机号。</p>
+    </section>
+
+    <section id="history-panel" role="tabpanel" aria-labelledby="tab-history" hidden>
+      <div class="panel">
+        <div class="section-head">
+          <div><h2>历史赛事</h2><p class="subtitle">最多保留最近 12 期。历史只读：可查看签表、导出 CSV、单条删除或清空。</p></div>
+          <button id="clear-history" class="btn danger small" type="button">清空历史</button>
+        </div>
+        <div id="history-list" class="history-list"></div>
+      </div>
+    </section>
+
+    <section id="posters-panel" role="tabpanel" aria-labelledby="tab-posters" hidden>
+      <div class="workspace posters-workspace">
+        <section class="panel">
+          <div class="section-head">
+            <div><h2>12 个月海报</h2><p class="subtitle">每位参赛者只加载当月一张。替换后立即生效，只保留当前这一套。</p></div>
+            <button id="poster-reset" class="btn outline small" type="button">恢复默认</button>
+          </div>
+          <p class="helper">选择图片后会在浏览器内居中裁切为 1000×350 并压缩，再上传。单张不超过 1.5MB。</p>
+          <div class="poster-grid" id="poster-grid"></div>
+          <p id="poster-message" class="message" role="status" hidden></p>
+        </section>
+
+        <section class="panel">
+          <div class="section-head"><div><h2>修改管理员口令</h2><p class="subtitle">修改成功后所有设备需要重新登录。</p></div></div>
+          <form id="password-form" class="password-form" novalidate>
+            <label class="field"><span>当前口令</span><input id="password-current" type="password" autocomplete="current-password" maxlength="128"></label>
+            <label class="field"><span>新口令（6—11 位，须含数字和字母）</span><input id="password-next" type="password" autocomplete="new-password" maxlength="11"></label>
+            <label class="field"><span>再次输入新口令</span><input id="password-repeat" type="password" autocomplete="new-password" maxlength="128"></label>
+            <button class="btn primary full" type="submit">保存新口令</button>
+            <p id="password-message" class="message" role="status" hidden></p>
+          </form>
+          <p class="helper">忘记口令时，在有容器的机器上执行：docker exec &lt;容器&gt; node server/index.js reset-admin，或用删除 /data/auth.json 后重启的方式恢复为初始口令。</p>
+        </section>
+      </div>
+    </section>
+
+  <footer class="footer">酒窝Snooker · 每一个签位都有位置</footer>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<div class="modal" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title" hidden>
+  <div class="modal-card">
+    <h2 id="confirm-title"></h2>
+    <p id="confirm-text"></p>
+    <div class="modal-actions">
+      <button class="btn outline" id="confirm-cancel" type="button">取消</button>
+      <button class="btn primary" id="confirm-ok" type="button">确认</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="history-modal" role="dialog" aria-modal="true" aria-labelledby="history-title" hidden>
+  <div class="modal-card history-card">
+    <div class="section-head"><h2 id="history-title">历史签表</h2><button class="btn ghost small" id="history-close" type="button">关闭</button></div>
+    <p class="subtitle" id="history-subtitle"></p>
+    <div class="bracket-halves history-halves">
+      <section><header class="half-heading"><div><h3>上半区</h3><p id="history-upper-summary"></p></div></header><div class="match-list" id="history-upper"></div></section>
+      <section><header class="half-heading"><div><h3>下半区</h3><p id="history-lower-summary"></p></div></header><div class="match-list" id="history-lower"></div></section>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="copy-modal" role="dialog" aria-modal="true" aria-labelledby="copy-title" hidden>
+  <div class="modal-card">
+    <h2 id="copy-title">复制签表</h2>
+    <p class="subtitle">当前浏览器未开放自动复制，可选中下方文字复制。</p>
+    <textarea id="copy-text" readonly rows="12" aria-label="签表文本"></textarea>
+    <button class="btn primary full" id="copy-close" type="button">关闭</button>
+  </div>
+</div>
+
+<script type="module" src="/js/admin.js?v=__V__"></script>
+</body>
+</html>

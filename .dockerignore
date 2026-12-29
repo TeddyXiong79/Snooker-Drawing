@@ -1,0 +1,14 @@
+# 构建镜像时不需要带进去的内容（镜像只使用 server/ 和 web/）
+data/
+legacy/
+docs/
+tools/
+test/
+.git/
+node_modules/
+*.tmp
+.DS_Store
+index.html
+content.txt
+local_server.py
+酒窝Snooker月赛签位设定工具.html

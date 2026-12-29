@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-sp-mode="scroll">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#183d36">
+<meta name="description" content="33至64人斯诺克比赛签位助手：点击报名人数，查看要取出的空签牌、上下半区分配及清晰的VS对阵。">
+<title>斯诺克签位助手 · 33—64人</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5.3.0/chinese-simplified-700.css">
+<style>
+:root{--accent:#28634f;--accent2:#183d36;--bg:#f4f5f0;--panel:#ffffff;--text:#192821;--muted:#66736c;--line:#d8dfd7;--soft:#eaf1e9;--empty:#eef0eb;--on-accent:#ffffff;--radius:20px;--shadow:0 6px 24px rgba(24,61,54,.05)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}button,select,textarea{font:inherit}button,a,select{-webkit-tap-highlight-color:transparent}button{cursor:pointer;min-height:44px;touch-action:manipulation}button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:4px}button:active{transform:translateY(1px)}button:disabled{cursor:default;opacity:.55}img{max-width:100%;height:auto}h1,h2,h3,p{margin:0}h1,h2{font-family:"Noto Serif SC","PingFang SC",serif}h1{font-size:clamp(28px,5vw,44px);font-weight:700;line-height:1.3;letter-spacing:-.04em}h2{font-size:clamp(20px,3vw,28px);line-height:1.4}h3{font-size:18px;line-height:1.4}.page{width:min(100% - 32px,1088px);margin:auto;padding:0 0 calc(40px + env(safe-area-inset-bottom))}.topline{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 0;color:var(--muted);font-size:12px;letter-spacing:.06em}.brand{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--accent2);font-size:13px}.brand-mark{width:24px;height:24px;border-radius:50%;border:7px solid var(--accent2);display:block}.hero{padding:16px 0 32px}.hero .eyebrow{color:var(--accent);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin-bottom:8px}.hero p{font-size:15px;color:var(--muted);margin-top:16px;max-width:600px}.rule-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.rule-tags span{background:var(--soft);color:var(--accent2);font-size:12px;border-radius:6px;padding:4px 8px}.panel{border:1px solid var(--line);border-radius:var(--radius);padding:24px;background:var(--panel);box-shadow:var(--shadow)}.section-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:24px}.heading-main{display:flex;align-items:center;gap:12px}.step{font-size:13px;color:var(--accent);border:1px solid var(--line);width:32px;height:32px;flex-shrink:0;display:grid;place-items:center;border-radius:50%;font-variant-numeric:tabular-nums}.caption{font-size:13px;color:var(--muted)}.selected-count{flex-shrink:0;text-align:right;color:var(--accent2);line-height:1}.selected-count strong{font-size:36px;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.selected-count span{font-size:13px;padding-left:4px}.number-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}.number-btn{border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font-size:18px;font-weight:600;font-variant-numeric:tabular-nums;min-height:48px;position:relative;transition:background .14s,border-color .14s}.number-btn:hover{border-color:var(--accent);background:var(--soft)}.number-btn[aria-pressed="true"]{background:var(--accent2);color:var(--on-accent);border-color:var(--accent2);box-shadow:inset 0 0 0 2px rgba(255,255,255,.16)}.number-btn[aria-pressed="true"]::after{content:"";position:absolute;bottom:4px;left:calc(50% - 2px);width:4px;height:4px;border-radius:50%;background:var(--on-accent)}.split-setting{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-top:16px;margin-top:16px;font-size:13px}.split-setting select{min-height:44px;max-width:50%;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--panel);color:var(--text);font-size:14px}.summary-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:24px;border-radius:12px;padding:16px;background:var(--soft)}.summary-stat small{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}.summary-stat b{font-size:22px;font-variant-numeric:tabular-nums;font-weight:700}.summary-stat em{font-size:12px;font-style:normal;margin-left:4px;color:var(--muted)}.removal-section{margin-top:48px}.result-lead{background:var(--accent2);color:var(--on-accent);border-radius:20px 20px 0 0;padding:24px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px}.result-lead h2{font-size:clamp(22px,4vw,30px)}.result-lead p{font-size:14px;color:#dae5df;margin-top:8px}.result-lead .tiny{font-size:11px;letter-spacing:.1em;color:#c4d5ca;margin-bottom:8px}.count-seal{flex-shrink:0;min-width:64px;text-align:right;font-variant-numeric:tabular-nums}.count-seal strong{display:block;font-size:44px;line-height:1;font-weight:700}.count-seal span{font-size:12px;color:#dae5df}.remove-body{background:var(--panel);border:1px solid var(--line);border-top:0;border-radius:0 0 20px 20px;padding:24px}.remove-halves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.half-remove-label{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-bottom:16px;font-size:13px}.half-remove-label b{font-size:15px}.half-remove-label span{color:var(--muted)}.chips{display:flex;flex-wrap:wrap;gap:8px;min-height:40px}.chip{min-width:40px;height:40px;display:grid;place-items:center;padding:0 8px;border:1.5px dashed #879389;background:#f5f5ef;border-radius:8px;color:#34443a;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}.none-copy{font-size:14px;color:var(--muted);padding:8px 0}.result-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.action{border:1px solid var(--line);border-radius:10px;padding:8px 16px;background:var(--panel);color:var(--text);min-height:48px;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}.action:hover{border-color:var(--accent);background:var(--soft)}.action.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);flex:1}.action svg{width:16px;height:16px;flex-shrink:0}.result-note{margin-top:16px;color:var(--muted);font-size:13px;line-height:1.8}.result-note strong{color:var(--text)}.kept-panel{margin-top:16px;border-top:1px solid var(--line);padding-top:8px}.kept-panel summary{cursor:pointer;font-size:13px;color:var(--accent);min-height:44px;display:flex;align-items:center;gap:8px}.kept-panel summary::before{content:"＋"}.kept-panel[open] summary::before{content:"−"}.kept-panel .kept-line{font-size:13px;color:var(--muted);line-height:2;overflow-wrap:anywhere;padding:8px 0}.bracket-section{margin-top:48px}.bracket-heading{margin-bottom:16px}.bracket-heading p{margin-top:8px;color:var(--muted);font-size:13px}.bracket-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:24px 0}.segmented{display:flex;border:1px solid var(--line);background:var(--panel);padding:4px;border-radius:12px;gap:4px}.segmented button{border:0;min-height:44px;padding:8px 16px;background:transparent;color:var(--muted);font-size:13px;border-radius:8px;white-space:nowrap}.segmented button[aria-pressed="true"]{background:var(--accent2);color:var(--on-accent)}.half-links{display:flex;gap:8px}.half-links a{min-height:44px;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--accent);text-decoration:none;padding:8px;border-radius:8px}.half-links a:hover{background:var(--soft)}.bracket-halves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}.half-header{padding:16px 0;border-bottom:2px solid var(--accent2);margin-bottom:16px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.half-header p{font-size:12px;color:var(--muted);margin-top:4px}.half-label{font-size:12px;font-weight:600;background:var(--soft);color:var(--accent2);border-radius:6px;padding:4px 8px;white-space:nowrap}.match-list{display:grid;gap:16px}.match-card{background:var(--panel);border:2px solid var(--accent);border-radius:16px;padding:16px;box-shadow:0 4px 0 rgba(40,99,79,.06)}.match-card.bye{border-color:#a9b4ab;box-shadow:none;background:#fbfcf9}.match-top{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:11px;color:var(--muted);margin-bottom:16px}.match-state{display:inline-block;background:var(--soft);color:var(--accent2);padding:3px 8px;border-radius:5px;font-weight:700;font-size:11px}.bye .match-state{background:var(--empty);color:#59675d}.duel{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);gap:8px;align-items:center}.slot-box{min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:100px;border:1.5px solid var(--accent);border-radius:12px;background:#f2f7f1}.slot-box .slot-label{font-size:11px;color:var(--muted)}.slot-box strong{font-size:clamp(34px,5vw,44px);line-height:1.25;color:var(--accent2);font-weight:750;font-variant-numeric:tabular-nums}.slot-box .slot-status{font-size:12px;color:var(--accent2)}.slot-box.vacant{border:1.5px dashed #a9b4ab;background:var(--empty)}.slot-box.vacant strong{color:#89928a;text-decoration:line-through;text-decoration-thickness:2px}.slot-box.vacant .slot-status{color:#647065}.vs{text-align:center;font-style:italic;font-size:20px;font-weight:800;color:var(--accent2);letter-spacing:-.05em}.match-foot{margin-top:16px;padding-top:8px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center}.empty-matches{background:var(--panel);border:1px dashed var(--line);border-radius:16px;padding:24px;color:var(--muted);font-size:14px}.rules{margin-top:48px}.rules summary{cursor:pointer;min-height:44px;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:8px}.rules summary::after{content:"＋";font-size:20px;font-weight:400}.rules[open] summary::after{content:"−"}.rules ul{padding-left:20px;font-size:13px;color:var(--muted);margin:16px 0 0}.rules li+li{margin-top:8px}.footer{padding-top:32px;font-size:12px;color:var(--muted);text-align:center}.footer a{color:var(--accent);display:inline-flex;min-height:44px;align-items:center;padding:8px}.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:calc(100% - 32px);padding:12px 24px;background:var(--accent2);color:white;border:1px solid #547466;box-shadow:0 8px 24px rgba(0,0,0,.15);border-radius:12px;z-index:20;text-align:center;font-size:13px}.toast[hidden]{display:none}.copy-dialog{border:1px solid var(--line);border-radius:20px;padding:24px;background:var(--panel);color:var(--text);width:min(100% - 32px,480px);max-height:80vh;overflow:auto}.copy-dialog::backdrop{background:rgba(18,36,27,.45)}.copy-dialog h2{font-size:22px;margin-bottom:8px}.copy-dialog textarea{width:100%;min-height:200px;resize:vertical;border:1px solid var(--line);border-radius:8px;padding:12px;color:var(--text);background:var(--bg);font-size:14px;margin:16px 0}.copy-dialog .action{width:100%}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.noscript{padding:24px;background:var(--soft);border:1px solid var(--line);margin-bottom:24px}
+@media(min-width:1025px){.hero{padding-top:24px}.setup-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}.removal-section{margin-top:0}.remove-halves{grid-template-columns:1fr;gap:24px}.hero p{max-width:720px}.number-grid{grid-template-columns:repeat(8,minmax(0,1fr))}.number-btn{font-size:16px}.panel{padding:24px}.bracket-halves{gap:32px}}
+@media(min-width:640px) and (max-width:1024px){.page{max-width:768px}.bracket-halves{gap:16px}.duel{grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr)}.match-card{padding:16px}}
+@media(max-width:639px){.page{width:calc(100% - 32px)}.topline{padding:16px 0}.hero{padding:16px 0 24px}.hero p{font-size:14px;margin-top:8px}.hero .eyebrow{font-size:11px}.panel{padding:16px}.section-heading{margin-bottom:16px}.heading-main{gap:8px}.number-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.number-btn{min-height:48px}.selected-count strong{font-size:30px}.summary-strip{padding:16px 8px;gap:4px;margin-top:16px}.summary-stat b{font-size:21px}.summary-stat small{font-size:11px}.summary-stat em{font-size:11px;margin-left:2px}.remove-halves,.bracket-halves{grid-template-columns:1fr}.remove-halves{gap:24px}.result-lead{padding:24px 16px}.remove-body{padding:24px 16px}.count-seal strong{font-size:40px}.result-lead p{font-size:13px}.result-actions{gap:8px}.result-actions .action{padding:8px 12px;font-size:13px}.bracket-toolbar{gap:8px}.segmented{width:100%}.segmented button{flex:1;padding:8px}.half-links{width:100%;justify-content:space-between}.half-links a{padding:8px 16px}.bracket-halves{gap:32px}.match-card{padding:16px}.duel{grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr)}.slot-box{min-height:108px}.half-header{padding-top:8px}.rules{padding:16px}.split-setting{gap:8px}.split-setting select{max-width:52%;font-size:13px}.caption{font-size:12px}}
+@media(max-width:374px){.number-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.heading-main h2{font-size:19px}.summary-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.selected-count strong{font-size:28px}.result-actions{flex-direction:column}.duel{grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr)}.split-setting{flex-wrap:wrap}.split-setting select{max-width:100%;width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{.topline,.number-grid,.split-setting,.result-actions,.bracket-toolbar,.footer a,.toast{display:none!important}.page{width:100%}.panel,.match-card,.remove-body{box-shadow:none}.bracket-halves{grid-template-columns:repeat(2,minmax(0,1fr))}.match-card{break-inside:avoid}.removal-section,.bracket-section{margin-top:24px}.hero{padding:0 0 16px}.half-header{break-after:avoid}}
+</style>
+</head>
+<body>
+<div class="page" id="top">
+<header class="topline"><div class="brand"><span class="brand-mark" aria-hidden="true"></span><span>斯诺克 · 赛务工具</span></div><span>64签位 / 单败淘汰</span></header>
+<section class="hero doc-hero"><div class="eyebrow">Snooker draw planner</div><h1>点人数，看空签。</h1><p>33—64人全部覆盖。先拿走空签牌，再混合抽签；每场对阵清清楚楚。</p><div class="rule-tags"><span>决赛前 · 5局3胜</span><span>冠亚军决赛 · 7局4胜</span></div></section>
+<noscript><div class="noscript">本页需要浏览器启用JavaScript才能切换人数和生成对阵。默认42人的空签位：4、6、8、12、14、16、20、24、26、28、32、36、38、40、44、46、48、52、56、58、60、64。</div></noscript>
+<main>
+<div class="setup-grid">
+<section class="panel comparison-grid" aria-labelledby="choose-heading">
+<div class="section-heading"><div><div class="heading-main"><span class="step">01</span><h2 id="choose-heading">报名多少人？</h2></div><p class="caption" style="margin-top:8px">直接点击实际人数，签位立即更新</p></div><div class="selected-count"><strong id="selected-count">42</strong><span>人</span></div></div>
+<div class="number-grid" id="number-grid" role="group" aria-label="报名人数，33至64人"></div>
+<div class="split-setting"><label for="extra-side">奇数人数，多1人放哪边</label><select id="extra-side"><option value="upper">上半区多1人</option><option value="lower">下半区多1人</option></select></div>
+<p class="caption" id="balance-note" style="margin-top:8px">42人为偶数，上下半区各21人。</p>
+<div class="summary-strip data-highlight" aria-live="polite"><div class="summary-stat"><small>实际参赛</small><b id="stat-n">42</b><em>人</em></div><div class="summary-stat"><small>首轮实赛</small><b id="stat-games">10</b><em>场</em></div><div class="summary-stat"><small>首轮轮空</small><b id="stat-byes">22</b><em>人</em></div><div class="summary-stat"><small>全赛程</small><b id="stat-total">41</b><em>场</em></div></div>
+</section>
+<section class="removal-section quote-block" aria-labelledby="remove-heading">
+<div class="result-lead"><div><div class="tiny">02 / 空签牌清单</div><h2 id="remove-heading">先拿走这22张签牌</h2><p id="remove-subtitle">64张签牌 − 22张空签 = 42张有效签</p></div><div class="count-seal"><strong id="remove-count">22</strong><span>张不入箱</span></div></div>
+<div class="remove-body"><div class="remove-halves"><section><div class="half-remove-label"><b>上半区 · 1—32号</b><span id="upper-empty-count">取出11张</span></div><div class="chips" id="upper-empty" aria-label="上半区需要取出的签牌"></div></section><section><div class="half-remove-label"><b>下半区 · 33—64号</b><span id="lower-empty-count">取出11张</span></div><div class="chips" id="lower-empty" aria-label="下半区需要取出的签牌"></div></section></div>
+<div class="result-actions"><button class="action primary" id="copy-empty" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M15 8V4H4v11h4"/></svg>复制空签清单</button><a class="action" href="#bracket">看 VS 对阵 ↓</a></div>
+<p class="result-note" id="draw-instruction"><strong>只把剩余42张签放进抽签箱。</strong> 抽到几号，就录入赛事系统几号位。空位使用系统的“轮空”功能，不重新编号。</p>
+<details class="kept-panel accordion-section"><summary id="kept-summary">查看保留的42张签牌</summary><p class="kept-line" id="kept-list"></p></details>
+</div></section>
+</div>
+<section class="bracket-section comparison-grid" id="bracket" aria-labelledby="bracket-heading">
+<div class="bracket-heading"><div class="heading-main"><span class="step">03</span><h2 id="bracket-heading">首轮，谁对谁？</h2></div><p>实线框：需要比赛；虚线签位：取出该签，对手直接晋级32强。这里显示签号，不是已抽中的选手姓名。</p></div>
+<div class="bracket-toolbar"><div class="segmented" role="group" aria-label="对阵筛选"><button id="filter-all" type="button" aria-pressed="true">全部对阵 · 32组</button><button id="filter-games" type="button" aria-pressed="false">只看实际比赛 · 10场</button></div><nav class="half-links" aria-label="半区跳转"><a href="#upper-bracket">上半区 1—32 ↓</a><a href="#lower-bracket">下半区 33—64 ↓</a></nav></div>
+<div class="bracket-halves"><section id="upper-bracket"><header class="half-header"><div><h3>上半区</h3><p id="upper-summary">21人 · 5场比赛 · 11人轮空</p></div><span class="half-label">1—32号</span></header><div class="match-list" id="upper-matches"></div></section><section id="lower-bracket"><header class="half-header"><div><h3>下半区</h3><p id="lower-summary">21人 · 5场比赛 · 11人轮空</p></div><span class="half-label">33—64号</span></header><div class="match-list" id="lower-matches"></div></section></div>
+</section>
+<details class="rules panel accordion-section"><summary>赛制与使用说明</summary><ul><li>适用于33—64人、64签位、无种子保护的单败淘汰赛。默认系统按1对2、3对4依次配对。</li><li>全部奇数位保留，按均衡优先顺序补入N−32个偶数位。剩余偶数位留空。上下半区及各级子区人数差不超过1。</li><li>奇数人数多出的1人，可在选手抽签前决定放上半区或下半区；选定后不要在抽签中更改。</li><li>所有有效签条使用相同纸张和折法，统一混合抽取，不根据报名先后指定附加赛。</li><li>附加赛至半决赛5局3胜，冠亚军决赛7局4胜。32强沿原签表晋级，不重新抽签。</li><li>总比赛场数为N−1，不含季军争夺赛，不把轮空计为实际比赛。64人时没有轮空，首轮打满32场。</li><li>这是抽签前的规划工具，不执行随机抽签，也不连接赛事软件。抽签结束后如有人退赛，不要用新人数重新排签。</li></ul></details>
+</main>
+<footer class="footer doc-footer"><p>保留签号，不重新编号。确定人数后，再开始抽签。</p><a href="#top">回到人数选择 ↑</a></footer>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+<dialog class="copy-dialog" id="copy-dialog"><h2>长按复制清单</h2><p class="caption">当前浏览器未开放自动复制，可选中下面的文字复制。</p><textarea id="copy-text" readonly aria-label="空签清单文本"></textarea><button type="button" class="action" id="close-dialog">关闭</button></dialog>
+<script>
+"use strict";
+const PRIORITY = Object.freeze([2,34,18,50,10,42,30,62,22,54,6,38,14,46,26,58,4,36,20,52,12,44,32,64,24,56,8,40,16,48,28,60]);
+function buildPlan(n, extraSide = "upper") {
+  if (!Number.isInteger(n) || n < 33 || n > 64) throw new RangeError("人数必须是33至64之间的整数");
+  if (extraSide !== "upper" && extraSide !== "lower") throw new RangeError("半区设置不正确");
+  const extra = PRIORITY.slice(0, n - 32).map(v => extraSide === "lower" ? (v <= 32 ? v + 32 : v - 32) : v);
+  const active = new Set(Array.from({length:32}, (_, i) => i * 2 + 1).concat(extra));
+  const slots = Array.from({length:64}, (_, i) => i + 1);
+  const kept = slots.filter(v => active.has(v));
+  const empty = slots.filter(v => !active.has(v));
+  const matches = Array.from({length:32}, (_, i) => {
+    const a = i * 2 + 1, b = a + 1;
+    return {a, b, playing:active.has(b), half:a <= 32 ? "upper" : "lower", pairIndex:i + 1};
+  });
+  const half = side => {
+    const inHalf = v => side === "upper" ? v <= 32 : v > 32;
+    const ownMatches = matches.filter(m => m.half === side);
+    return {players:kept.filter(inHalf).length, empty:empty.filter(inHalf), matches:ownMatches, games:ownMatches.filter(m => m.playing).length};
+  };
+  return {n, extraSide, kept, empty, matches, games:n - 32, total:n - 1, upper:half("upper"), lower:half("lower")};
+}
+window.SnookerDraw = Object.freeze({buildPlan, priority:PRIORITY});
+const state = {n:42, extraSide:"upper", filter:"all"};
+const $ = id => document.getElementById(id);
+let currentPlan = buildPlan(42);
+let toastTimer;
+function node(tag, className, text) {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (text !== undefined) el.textContent = String(text);
+  return el;
+}
+function chips(targetId, numbers) {
+  const box = $(targetId);
+  box.replaceChildren();
+  if (!numbers.length) {
+    box.append(node("p", "none-copy", "无需取出，所有签位都有人"));
+    return;
+  }
+  const fragment = document.createDocumentFragment();
+  numbers.forEach(n => fragment.append(node("span", "chip", String(n).padStart(2, "0"))));
+  box.append(fragment);
+}
+function slotBox(n, vacant) {
+  const box = node("div", "slot-box" + (vacant ? " vacant" : ""));
+  box.append(node("span", "slot-label", "签位号"), node("strong", "", String(n).padStart(2, "0")), node("span", "slot-status", vacant ? "空签 · 取出" : "保留此签"));
+  return box;
+}
+function matchCard(match) {
+  const {a, b, playing, half, pairIndex} = match;
+  const card = node("article", "match-card" + (playing ? "" : " bye"));
+  card.dataset.pair = a + "-" + b;
+  card.dataset.playing = String(playing);
+  card.setAttribute("aria-label", playing ? a + "号对阵" + b + "号，5局3胜" : a + "号对阵空位" + b + "号，" + a + "号直接晋级32强");
+  const top = node("div", "match-top");
+  top.append(node("span", "", (half === "upper" ? "上半区" : "下半区") + " / 对阵组 " + String(pairIndex).padStart(2,"0")), node("span", "match-state", playing ? "5局3胜" : "首轮轮空"));
+  const duel = node("div", "duel");
+  duel.append(slotBox(a, false), node("div", "vs", "VS"), slotBox(b, !playing));
+  const foot = node("div", "match-foot", playing ? a + "号 VS " + b + "号 · 胜者进入32强" : a + "号直接进入32强 · 本组不比赛");
+  card.append(top, duel, foot);
+  return card;
+}
+function renderMatches() {
+  ["upper", "lower"].forEach(side => {
+    const half = currentPlan[side], box = $(side + "-matches");
+    box.replaceChildren();
+    const matches = half.matches.filter(m => state.filter === "all" || m.playing);
+    if (!matches.length) box.append(node("div", "empty-matches", "本半区首轮全部轮空，没有需要比赛的对阵。"));
+    else {
+      const fragment = document.createDocumentFragment();
+      matches.forEach(m => fragment.append(matchCard(m)));
+      box.append(fragment);
+    }
+    $(side + "-summary").textContent = half.players + "人 · " + half.games + "场比赛 · " + half.empty.length + "人轮空";
+  });
+  $("filter-all").setAttribute("aria-pressed", String(state.filter === "all"));
+  $("filter-games").setAttribute("aria-pressed", String(state.filter === "games"));
+  $("filter-games").textContent = "只看实际比赛 · " + currentPlan.games + "场";
+}
+function render() {
+  currentPlan = buildPlan(state.n, state.extraSide);
+  const p = currentPlan;
+  $("selected-count").textContent = p.n;
+  document.querySelectorAll(".number-btn").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.n) === p.n)));
+  $("balance-note").textContent = p.n % 2 ? "奇数人数无法完全平分：上半区" + p.upper.players + "人，下半区" + p.lower.players + "人。" : p.n + "人为偶数，上下半区各" + p.upper.players + "人；半区选项不影响结果。";
+  $("stat-n").textContent = p.n;
+  $("stat-games").textContent = p.games;
+  $("stat-byes").textContent = p.empty.length;
+  $("stat-total").textContent = p.total;
+  $("remove-count").textContent = p.empty.length;
+  $("remove-heading").textContent = p.empty.length ? "先拿走这" + p.empty.length + "张签牌" : "64张签牌，全部入箱";
+  $("remove-subtitle").textContent = p.empty.length ? "64张签牌 − " + p.empty.length + "张空签 = " + p.n + "张有效签" : "没有空签位，首轮32场全部需要比赛";
+  ["upper", "lower"].forEach(side => {
+    $(side + "-empty-count").textContent = "取出" + p[side].empty.length + "张";
+    chips(side + "-empty", p[side].empty);
+  });
+  const instruction = $("draw-instruction");
+  instruction.replaceChildren(node("strong", "", p.empty.length ? "只把剩余" + p.n + "张签放进抽签箱。" : "将全部64张签放进抽签箱。"), document.createTextNode(" 抽到几号，就录入赛事系统几号位。空位使用系统的“轮空”功能，不重新编号。"));
+  $("kept-summary").textContent = "查看保留的" + p.n + "张签牌";
+  $("kept-list").textContent = p.kept.join("、");
+  renderMatches();
+}
+function copyContent() {
+  const p = currentPlan;
+  const rows = ["斯诺克比赛签位清单｜" + p.n + "人报名", "64签位单败淘汰，以下号码不放入抽签箱：", "上半区空签（" + p.upper.empty.length + "张）：" + (p.upper.empty.join("、") || "无"), "下半区空签（" + p.lower.empty.length + "张）：" + (p.lower.empty.join("、") || "无"), "共取出" + p.empty.length + "张，保留" + p.n + "张。", "上半区" + p.upper.players + "人 / 首轮" + p.upper.games + "场；下半区" + p.lower.players + "人 / 首轮" + p.lower.games + "场。", "抽到几号就录入几号，不重新编号。", "决赛前5局3胜；冠亚军决赛7局4胜。"];
+  return rows.join("\n");
+}
+function toast(message) {
+  clearTimeout(toastTimer);
+  $("toast").textContent = message;
+  $("toast").hidden = false;
+  toastTimer = setTimeout(() => { $("toast").hidden = true; }, 2500);
+}
+function copyFallback(text) {
+  $("copy-text").value = text;
+  const dialog = $("copy-dialog");
+  if (typeof dialog.showModal === "function") dialog.showModal();
+  else dialog.setAttribute("open", "");
+  $("copy-text").focus();
+  $("copy-text").select();
+}
+for (let n = 33; n <= 64; n++) {
+  const button = node("button", "number-btn", n);
+  button.type = "button";
+  button.dataset.n = n;
+  button.setAttribute("aria-label", n + "人报名");
+  button.setAttribute("aria-pressed", String(n === 42));
+  button.addEventListener("click", () => { state.n = n; render(); });
+  $("number-grid").append(button);
+}
+$("extra-side").addEventListener("change", event => { state.extraSide = event.target.value; render(); });
+$("filter-all").addEventListener("click", () => { state.filter = "all"; renderMatches(); });
+$("filter-games").addEventListener("click", () => { state.filter = "games"; renderMatches(); });
+$("copy-empty").addEventListener("click", async () => {
+  const text = copyContent();
+  try {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("clipboard unavailable");
+    await navigator.clipboard.writeText(text);
+    toast("空签清单已复制");
+  } catch (_) { copyFallback(text); }
+});
+$("close-dialog").addEventListener("click", () => {
+  if (typeof $("copy-dialog").close === "function") $("copy-dialog").close();
+  else $("copy-dialog").removeAttribute("open");
+});
+render();
+</script>
+</body>
+</html>

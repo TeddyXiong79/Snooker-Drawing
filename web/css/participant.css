@@ -1,0 +1,367 @@
+.hero {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 8px 0 20px;
+}
+.hero-copy { min-width: 0; }
+.eyebrow { color: var(--green); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; margin-bottom: 6px; }
+.hero p { color: var(--muted); font-size: 14px; margin-top: 8px; max-width: 560px; }
+.brand-logo { width: 92px; height: auto; flex: 0 0 auto; margin-top: 4px; }
+
+.season-banner {
+  margin: 0 0 20px;
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--soft);
+}
+/* height 必须显式设为 auto：否则标签上的原始高度会生效，把图片压成窄高比并裁掉左右两侧。 */
+.season-banner img { width: 100%; height: auto; aspect-ratio: 1000 / 350; object-fit: cover; }
+.season-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 14px;
+  font-size: 12px;
+  color: var(--muted);
+  background: var(--panel);
+}
+.season-caption strong { color: var(--deep); font-size: 13px; }
+
+.draw-panel { padding: 24px; }
+.status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  background: var(--soft);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+}
+.status-copy strong { font-size: 15px; color: var(--deep); }
+.status-copy p { color: var(--muted); font-size: 12px; margin-top: 2px; }
+.clock-box { text-align: right; flex: 0 0 auto; }
+.clock-label { display: block; color: var(--muted); font-size: 11px; letter-spacing: .08em; }
+.clock {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--deep);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+.clock[data-urgent="true"] { color: var(--danger); }
+.clock.small { font-size: 20px; }
+
+.identify-form { display: grid; gap: 12px; }
+.secondary { padding-top: 2px; }
+.identity-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-top: 16px;
+  background: #fbfcf9;
+}
+.identity-main { min-width: 0; }
+/* 名字再长也不把"不是本人"按钮挤成两行。 */
+.identity-box .btn { flex: 0 0 auto; white-space: nowrap; }
+.identity-main strong { display: block; font-size: 15px; }
+.identity-main small { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+
+.result-card {
+  margin-top: 16px;
+  border-radius: 16px;
+  background: var(--deep);
+  color: #fff;
+  padding: 20px;
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+}
+.result-head { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 12px; color: #d7e4dc; letter-spacing: .06em; }
+.result-medal { color: #f0d9a8; font-size: 11px; }
+/* 签位显示在一颗斯诺克球上。每种颜色由浅、中、深三个色阶构成球体的明暗。 */
+.ball-wrap {
+  --light: #ff6a5f; --mid: #d21f16; --dark: #7e0a06; --ink: #8c1410; --edge: rgba(0, 0, 0, .92);
+  position: relative;
+  width: 108px;
+  height: 108px;
+  flex: 0 0 auto;
+}
+.ball-wrap.yellow { --light: #fff3a0; --mid: #efc000; --dark: #8f6d00; --ink: #7a5a00; }
+.ball-wrap.green { --light: #46bd82; --mid: #0c6b3a; --dark: #03301a; --ink: #0a4a28; }
+.ball-wrap.brown { --light: #d49a62; --mid: #7a4a21; --dark: #341c09; --ink: #4a2a10; }
+.ball-wrap.blue { --light: #6aa8f5; --mid: #1550a2; --dark: #062350; --ink: #0f2f6a; }
+.ball-wrap.pink { --light: #ffd0de; --mid: #ee7fa0; --dark: #8e3254; --ink: #a0244a; }
+.ball-wrap.black { --light: #77777d; --mid: #1c1c20; --dark: #020203; --ink: #111111; }
+/* 落在桌面上的阴影：紧贴球底部的接触阴影 + 向右下方散开的柔和投影。 */
+.ball-shadow { position: absolute; inset: 0; pointer-events: none; }
+.ball-shadow::before {
+  content: "";
+  position: absolute;
+  left: 6%;
+  right: -2%;
+  bottom: -5px;
+  height: 13px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, .5) 0%, rgba(0, 0, 0, .3) 42%, rgba(0, 0, 0, 0) 74%);
+  filter: blur(4px);
+}
+.ball-shadow::after {
+  content: "";
+  position: absolute;
+  left: 2%;
+  right: -22%;
+  bottom: -15px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, .36) 0%, rgba(0, 0, 0, .18) 45%, rgba(0, 0, 0, 0) 76%);
+  filter: blur(9px);
+}
+.ball {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background:
+    /* 小而亮的高光点 */
+    radial-gradient(circle at 29% 21%, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, .92) 3%, rgba(255, 255, 255, .35) 8%, rgba(255, 255, 255, 0) 15%),
+    /* 高光点周围的大面积柔光 */
+    radial-gradient(circle at 34% 28%, rgba(255, 255, 255, .5) 0%, rgba(255, 255, 255, .16) 20%, rgba(255, 255, 255, 0) 44%),
+    /* 球体本色：左上方受光，向右下方逐渐转暗 */
+    radial-gradient(circle at 36% 30%, var(--light) 0%, var(--mid) 40%, var(--dark) 80%, var(--edge) 100%);
+  box-shadow:
+    inset -12px -17px 26px rgba(0, 0, 0, .52),
+    inset 9px 12px 20px rgba(255, 255, 255, .2),
+    0 3px 4px rgba(0, 0, 0, .45),
+    0 14px 24px rgba(0, 0, 0, .3);
+}
+/* 球体底部被桌面反光微微照亮。 */
+.ball::before {
+  content: "";
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  bottom: 1.5%;
+  height: 10%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, var(--light) 0%, rgba(255, 255, 255, .3) 30%, rgba(255, 255, 255, 0) 72%);
+  opacity: .5;
+}
+/* 右下边缘的一线环境反光，让球的轮廓从深色背景里显现出来。 */
+.ball::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0) 62%, rgba(190, 220, 255, 0) 66%, rgba(190, 220, 255, .24) 86%, rgba(190, 220, 255, 0) 96%);
+  -webkit-mask: linear-gradient(315deg, #000 0%, transparent 45%);
+  mask: linear-gradient(315deg, #000 0%, transparent 45%);
+}
+/* 球心的白色圆片：带一点厚度和弧度，数字印在上面。 */
+.patch {
+  position: relative;
+  z-index: 1;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 38% 30%, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 46%),
+    radial-gradient(circle at 42% 38%, #ffffff 0%, #f5f1ea 60%, #d8d0c2 100%);
+  box-shadow:
+    0 2px 3px rgba(0, 0, 0, .45),
+    0 -1px 1px rgba(255, 255, 255, .25),
+    inset 0 -4px 5px rgba(110, 90, 70, .3),
+    inset 0 2px 2px #fff;
+}
+.num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.02em;
+  color: var(--ink);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .8);
+}
+/* 抽签进行中、尚未抽到签位：白色的母球，1 到 64 的数字在球心随机跳动。
+   这只是显示效果，签位由服务端决定。 */
+.ball-wrap.rolling { --light: #ffffff; --mid: #f1ede4; --dark: #b9b2a2; --ink: #183d36; --edge: rgba(110, 100, 85, .45); }
+.ball-wrap.rolling .ball {
+  box-shadow: inset -10px -15px 22px rgba(0, 0, 0, .32), inset 7px 9px 16px rgba(255, 255, 255, .45), 0 3px 4px rgba(0, 0, 0, .45), 0 14px 24px rgba(0, 0, 0, .3);
+}
+.ball-wrap.rolling .ball::before { opacity: .25; }
+.rolling-num {
+  display: none;
+  position: relative;
+  z-index: 1;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.02em;
+  color: var(--ink);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .7);
+}
+.ball-wrap.rolling .patch { display: none; }
+.ball-wrap.rolling .rolling-num { display: block; }
+/* 每换一个数字，带一点向上弹入的小动画。 */
+.rolling-num.tick { animation: flip 70ms ease-out both; }
+@keyframes flip {
+  0% { transform: translateY(12px) scaleY(.65); opacity: .15; }
+  100% { transform: none; opacity: 1; }
+}
+/* 尚未开始、已停止时显示一个空心的虚线圆。 */
+.ball-wrap.pending .ball { background: var(--empty); box-shadow: none; border: 1.5px dashed #b8c2b8; }
+.ball-wrap.pending .ball::before,
+.ball-wrap.pending .ball::after,
+.ball-wrap.pending .ball-shadow { display: none; }
+.ball-wrap.pending .patch { width: auto; height: auto; background: none; box-shadow: none; }
+.ball-wrap.pending .num { color: var(--muted); font-family: var(--sans); font-size: 22px; font-weight: 600; text-shadow: none; }
+.ball-wrap.reveal { animation: ball-in .9s ease-out both; }
+/* 一行内从左到右：名字、签筒图片、斯诺克球、半区与比赛信息。
+   名字过长时换行，不会把其他内容挤出卡片。 */
+.result-main {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  min-height: 128px;
+  padding-bottom: 6px;
+}
+.result-name {
+  flex: 0 1 auto;
+  min-width: 0;
+  text-align: center;
+  font-size: clamp(24px, 6.8vw, 38px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: .02em;
+  overflow-wrap: anywhere;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .28);
+}
+/* 名字和签位之间的签筒图片，只起装饰作用。 */
+.result-divider { flex: 0 0 auto; display: block; width: auto; height: 88px; }
+/* 球右侧的半区、比赛信息。 */
+.result-info {
+  flex: 0 0 auto;
+  display: grid;
+  gap: 8px;
+  padding-left: 14px;
+  border-left: 1px solid #3f5c51;
+  font-size: 12px;
+  line-height: 1.35;
+  color: #c9dbd1;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.result-info-item b { display: block; color: #fff; font-size: 14px; font-weight: 700; }
+.result-info-item span { display: block; }
+@keyframes ball-in {
+  0% { transform: translateY(24px) scale(.7); opacity: .25; }
+  60% { transform: translateY(-4px) scale(1.04); opacity: 1; }
+  100% { transform: translateY(0) scale(1); }
+}
+.draw-button { margin-top: 16px; min-height: 52px; font-size: 17px; }
+.tips { color: var(--muted); font-size: 12px; line-height: 1.7; margin-top: 14px; }
+
+.bracket-section { margin-top: 36px; }
+.bracket-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.bracket-heading .helper { margin: 4px 0 0; max-width: 560px; }
+.half-links { display: flex; gap: 4px; flex: 0 0 auto; }
+.half-links a { min-height: 40px; display: inline-flex; align-items: center; padding: 6px 8px; font-size: 12px; text-decoration: none; color: var(--green); border-radius: 8px; }
+.half-links a:hover { background: var(--soft); }
+.bracket-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 14px 0 18px; flex-wrap: wrap; }
+.filter { display: inline-flex; gap: 4px; border: 1px solid var(--line); border-radius: 10px; padding: 3px; background: var(--panel); }
+.filter button { border: 0; background: transparent; color: var(--muted); border-radius: 8px; padding: 6px 12px; font-size: 13px; min-height: 40px; }
+.filter button[aria-pressed="true"] { background: linear-gradient(180deg, #255047, var(--deep)); color: #fff; box-shadow: 0 2px 0 #0e241f, inset 0 1px 0 rgba(255, 255, 255, .12); }
+
+.bracket-halves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.half-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; border-bottom: 2px solid var(--deep); padding: 8px 0 10px; margin-bottom: 12px; }
+.half-heading h3 { color: var(--deep); }
+.half-heading p { color: var(--muted); font-size: 12px; margin-top: 2px; }
+.match-list { display: grid; gap: 10px; }
+/* 需要比赛的附加赛卡片用淡蓝色填充；轮空卡片保持灰白，两者一眼可分。
+   想调整深浅时只改这三个变量即可。 */
+.match-card {
+  --match-fill: #e8f0f8;
+  --match-line: #7a9cba;
+  --match-solid: #3a6ea5;
+  background: var(--match-fill);
+  border: 1.5px solid var(--match-line);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.match-card.bye { border-color: #b8c2b8; background: #fbfcf9; }
+.match-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11px; color: var(--muted); margin-bottom: 8px; }
+.match-tag { background: var(--match-solid); color: #fff; border-radius: 5px; padding: 1px 7px; font-weight: 700; font-size: 11px; }
+.match-card.bye .match-tag { background: var(--empty); color: #59675d; }
+.match-card:not(.bye) .slot-box { background: var(--panel); border-color: #c2d3e2; }
+.match-card:not(.bye) .vs { color: var(--match-solid); }
+.duel { display: grid; grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1fr); align-items: stretch; gap: 6px; }
+.slot-box {
+  min-width: 0;
+  border: 1px solid #cfdccf;
+  border-radius: 9px;
+  background: #f2f7f1;
+  padding: 7px 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 52px;
+}
+.slot-box .slot-num { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.slot-box .slot-name { font-size: 14px; font-weight: 700; color: var(--deep); word-break: break-all; line-height: 1.3; }
+.slot-box.mine { border-color: var(--accent); background: #fbf4e4; }
+.slot-box.vacant { border-style: dashed; border-color: #b8c2b8; background: var(--empty); }
+.slot-box.vacant .slot-name { color: #7b867d; font-weight: 400; }
+.vs { display: grid; place-items: center; font-size: 11px; font-weight: 800; font-style: italic; color: var(--green); }
+.note { margin-top: 14px; }
+
+.rules { margin-top: 30px; padding: 18px 22px; }
+.rules summary { cursor: pointer; font-weight: 700; color: var(--deep); min-height: 40px; display: flex; align-items: center; }
+.rules ul { margin: 10px 0 0; padding-left: 18px; color: var(--muted); font-size: 13px; line-height: 1.75; }
+.rules li + li { margin-top: 6px; }
+.footer { padding: 30px 0 10px; text-align: center; color: var(--muted); font-size: 12px; }
+
+@media (max-width: 820px) {
+  .bracket-halves { grid-template-columns: 1fr; gap: 28px; }
+}
+@media (max-width: 639px) {
+  .hero { gap: 12px; padding-bottom: 14px; }
+  .brand-logo { width: 74px; }
+  .hero p { font-size: 13px; }
+  .season-banner { margin-bottom: 16px; border-radius: 12px; }
+  .season-caption { padding: 7px 10px; }
+  .draw-panel { padding: 18px; }
+  .status-bar { padding: 12px; }
+  .clock { font-size: 23px; }
+  .bracket-heading { flex-direction: column; }
+  .half-links { width: 100%; justify-content: space-between; }
+  .bracket-toolbar { gap: 8px; }
+  .filter { width: 100%; }
+  .filter button { flex: 1; }
+  .result-card { padding: 20px 10px; }
+  .result-main { gap: 18px; min-height: 90px; padding-bottom: 4px; }
+  .ball-wrap { width: 72px; height: 72px; }
+  .patch { width: 42px; height: 42px; }
+  .num { font-size: 24px; }
+  .ball-wrap.pending .num { font-size: 20px; }
+  .rolling-num { font-size: 24px; }
+  .result-divider { height: 62px; }
+  .result-name { font-size: clamp(22px, 6vw, 38px); }
+  /* 名字、签筒、球之间保持较宽的间距；球到右侧信息的距离单独收窄，给名字腾出空间。 */
+  .result-info { margin-left: -8px; padding-left: 10px; gap: 6px; font-size: 11px; }
+  .result-info-item b { font-size: 13px; }
+}

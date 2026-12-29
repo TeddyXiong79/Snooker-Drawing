@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#183d36">
+<meta name="description" content="酒窝Snooker会员月赛抽签：核对身份、抽取签位、查看首轮对阵。">
+<title>酒窝Snooker月赛 · 参赛者抽签</title>
+<link rel="stylesheet" href="/css/base.css?v=__V__">
+<link rel="stylesheet" href="/css/participant.css?v=__V__">
+</head>
+<body>
+<div class="shell">
+  <header class="topline">
+    <span class="edition"><i class="dot" aria-hidden="true"></i>会员月赛抽签</span>
+    <span id="save-status">每人仅一签</span>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">Jiuwo Snooker draw planner</div>
+      <h1 id="page-title">成都Snooker赛事</h1>
+      <p id="hero-message">无论对阵谁，愿你从容出杆，赛出水平、赛出风格，尽享每一场比赛！</p>
+    </div>
+    <img class="brand-logo" src="/assets/logo.png?v=__V__" width="120" height="88" alt="酒窝Snooker Logo">
+  </section>
+
+  <figure class="season-banner">
+    <img id="month-poster" width="1000" height="350" alt="当月会员月赛海报">
+    <figcaption class="season-caption"><strong id="season-label">会员月赛</strong><span>酒窝Snooker · 为热爱而赛</span></figcaption>
+  </figure>
+
+  <main>
+    <section class="panel draw-panel" aria-labelledby="draw-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="draw-heading">你的精彩，即将开场</h2>
+          <p class="subtitle" id="participant-event">成都Snooker赛事</p>
+        </div>
+        <span class="badge" id="phase-badge">尚未开始</span>
+      </div>
+
+      <div class="status-bar">
+        <div class="status-copy">
+          <strong id="participant-status">等待管理员开始</strong>
+          <p id="participant-progress">未抽签者到时自动分配</p>
+        </div>
+        <div class="clock-box">
+          <span class="clock-label">倒计时</span>
+          <div class="clock" id="clock" role="timer" aria-label="倒计时10分钟">10:00</div>
+        </div>
+      </div>
+
+      <form id="identify-form" class="identify-form" novalidate>
+        <label class="field" for="identity-query">
+          <span>输入姓名或者手机尾号 4 位</span>
+          <input id="identity-query" name="query" maxlength="40" autocomplete="off" inputmode="text" placeholder="例如：张三，或 0001">
+        </label>
+        <button class="btn primary full" id="identify-button" type="submit">核对参赛信息</button>
+        <label class="field secondary" id="secondary-field" hidden>
+          <span>出现重复，请补充另一项</span>
+          <input id="identity-secondary" name="secondary" maxlength="40" autocomplete="off" placeholder="补充姓名或手机号后 4 位">
+        </label>
+        <p class="message" id="identify-message" role="status" hidden></p>
+      </form>
+
+      <div class="identity-box" id="identity-box" hidden>
+        <div class="identity-main">
+          <strong id="identity-name"></strong>
+          <small id="identity-phone"></small>
+        </div>
+        <button class="btn ghost small" id="clear-identity" type="button">不是本人</button>
+      </div>
+
+      <div class="result-card" id="result-card" hidden aria-live="polite">
+        <div class="result-head">
+          <span id="result-title">你的专属签位</span>
+          <span class="result-medal" id="result-source"></span>
+        </div>
+        <div class="result-main">
+          <div class="result-name" id="result-name"></div>
+          <img class="result-divider" src="/assets/draw-stick.png?v=__V__" width="83" height="168" alt="" aria-hidden="true">
+          <!-- 签位显示在一颗斯诺克球上；颜色由服务端为每位参赛者固定分配。
+               抽签进行中、尚未抽到签位时，白球上的数字会随机跳动。 -->
+          <div class="ball-wrap" id="result-ball">
+            <div class="ball">
+              <div class="patch"><span class="num" id="result-slot"></span></div>
+              <div class="rolling-num" id="rolling-num" aria-hidden="true"></div>
+            </div>
+            <div class="ball-shadow"></div>
+          </div>
+          <div class="result-info">
+            <div class="result-info-item" id="result-range"><b class="info-label"></b><span class="info-value"></span></div>
+            <div class="result-info-item" id="result-match"><b class="info-label"></b><span class="info-value"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn primary full draw-button" id="draw-button" type="button" disabled>核对身份后抽签</button>
+      <p class="tips">每人仅一签。重复点击或刷新不会重抽。姓名留空的选手请使用手机尾号查询。核对姓名时只比较中文，只需输入中文姓名，名字后面的等级字母和符号不需要输入。姓名和尾号仅用于查找名单，不是严格身份认证。</p>
+    </section>
+
+    <section class="bracket-section" id="bracket" aria-labelledby="bracket-title">
+      <div class="bracket-heading">
+        <div>
+          <h2 id="bracket-title">首轮对阵公示</h2>
+          <p class="helper" id="bracket-subtitle">抽签开始后，这里会显示每位选手的签位与对手。</p>
+        </div>
+        <nav class="half-links" aria-label="半区跳转">
+          <a id="half-link-upper" href="#upper-bracket">上半区 1—32 ↓</a>
+          <a id="half-link-lower" href="#lower-bracket">下半区 33—64 ↓</a>
+        </nav>
+      </div>
+
+      <div class="bracket-toolbar">
+        <div class="filter" role="group" aria-label="对阵筛选">
+          <button id="filter-all" type="button" aria-pressed="true">全部对阵</button>
+          <button id="filter-games" type="button" aria-pressed="false">只看附加赛</button>
+        </div>
+        <span class="badge" id="contest-count">已抽 0 / 0 人</span>
+      </div>
+
+      <div class="bracket-halves">
+        <section id="upper-bracket" aria-label="上半区">
+          <header class="half-heading">
+            <div><h3>上半区</h3><p id="upper-summary">1—32 号</p></div>
+            <span class="badge" id="upper-range-badge">1—32</span>
+          </header>
+          <div class="match-list" id="upper-matches"></div>
+        </section>
+        <section id="lower-bracket" aria-label="下半区">
+          <header class="half-heading">
+            <div><h3>下半区</h3><p id="lower-summary">33—64 号</p></div>
+            <span class="badge" id="lower-range-badge">33—64</span>
+          </header>
+          <div class="match-list" id="lower-matches"></div>
+        </section>
+      </div>
+
+      <p class="helper note">编号是首轮签表位置，包含轮空；筛选比赛场次后可能跳号。签号保持不变，可直接录入赛事软件。公示不显示手机号。</p>
+    </section>
+
+    <details class="panel rules">
+      <summary>赛制与使用说明</summary>
+      <ul>
+        <li>16—64 人、单败淘汰；33—64 人使用 64 个签位，16—32 人使用 32 个签位。首轮按 1 对 2、3 对 4 依次配对。</li>
+        <li>33—64 人时，首轮为附加赛（64 进 32）；16—32 人时没有附加赛，首轮即正赛（32 进 16），16 人时首轮全部轮空。</li>
+        <li>所有奇数位保留，按均衡顺序补入偶数位；没有补入的偶数位为轮空，对手直接进入下一轮。轮空位在上、下半区和四个 1/4 区之间均衡分布。</li>
+        <li>附加赛至半决赛 5 局 3 胜，冠亚军决赛 7 局 4 胜；32 强不重新抽签。</li>
+        <li>抽签统一开放 10 分钟；到时仍未抽签的选手，由服务端在剩余有效签位中自动分配。</li>
+        <li>签位一旦确定不会改变；抽签结束后如有人退赛，请不要用新人数重新排签。</li>
+      </ul>
+    </details>
+  </main>
+
+  <footer class="footer">酒窝Snooker · 每一个签位都有位置</footer>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<script type="module" src="/js/participant.js?v=__V__"></script>
+</body>
+</html>

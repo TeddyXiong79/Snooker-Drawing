@@ -1,0 +1,22 @@
+services:
+  snooker-draw:
+    # 镜像同时提供 amd64（x86）和 arm64（ARM）两种架构，Docker 会自动选择匹配的一种。
+    image: ghcr.io/teddyxiong79/snooker-drawing:latest
+    container_name: Snooker-Draw
+    restart: unless-stopped
+    ports:
+      - "16161:16161"
+    environment:
+      PORT: "16161"
+      DATA_DIR: "/data"
+      TZ: "Asia/Shanghai"
+      # 只在数据卷第一次初始化时生效；之后请在管理后台修改口令。
+      ADMIN_INITIAL_PASSWORD: "147abc"
+      # 如果在前面加了 HTTPS 反向代理，改成 "1"。
+      COOKIE_SECURE: "0"
+    volumes:
+      - snooker-draw-data:/data
+
+volumes:
+  snooker-draw-data:
+    name: snooker-draw-data
